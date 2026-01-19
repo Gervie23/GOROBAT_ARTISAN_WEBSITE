@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact {{ artisan.name }}</title>
+
+<style>
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #FAF5F0;
+}
+
+.box {
+    max-width: 600px;
+    margin: 60px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Contact {{ artisan.name }}</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Your Name</label>
+        <input type="text" name="name" required>
+
+        <label>Message</label>
+        <textarea name="message" required></textarea>
+
+        <button type="submit">Send Message</button>
+    </form>
+
+    <br>
+    <a href="{% url 'artisan_detail' artisan.id %}">Back</a>
+</div>
+
+</body>
+</html>

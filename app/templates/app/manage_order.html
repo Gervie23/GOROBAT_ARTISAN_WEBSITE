@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Manage Orders</title>
+
+<style>
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #FAF5F0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 18px;
+}
+table {
+    width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Orders for {{ artisan.name }}</h2>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Customer</th>
+            <th>Product</th>
+            <th>Status</th>
+        </tr>
+
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.customer }}</td>
+            <td>{{ order.product }}</td>
+            <td>{{ order.status }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">No orders yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="{% url 'artisan_detail' artisan.id %}">Back to Artisan</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Collective | My Cart</title>
+
+<style>
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #FAF5F0;
+    color: #4B3621;
+    margin: 0;
+    padding: 0;
+}
+h1 {
+    text-align: center;
+    margin: 30px 0;
+}
+.cart-table {
+    width: 90%;
+    max-width: 900px;
+    margin: auto;
+    border-collapse: collapse;
+}
+.cart-table th,
+.cart-table td {
+    border: 1px solid #8B5E3C;
+    padding: 12px;
+    text-align: center;
+}
+.cart-table th {
+    background-color: #8B5E3C;
+    color: white;
+}
+.cart-table td img {
+    width: 80px;
+    border-radius: 8px;
+}
+button {
+    padding: 8px 12px;
+    border: none;
+    background-color: #8B5E3C;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 2px;
+    transition: 0.3s;
+}
+button:hover {
+    background-color: #4B3621;
+}
+.total {
+    text-align: right;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 900px;
+    font-size: 20px;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h1>My Cart</h1>
+
+<table class="cart-table" id="cartTable">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Price (₱)</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+
+    </tbody>
+</table>
+
+<div class="total" id="totalPrice">
+    Total: ₱0
+</div>
+
+<button onclick="checkout()">Checkout</button>
+<button onclick="clearCart()">Clear Cart</button>
+function getCart() {
+    let cart = localStorage.getItem("cart");
+    return cart ? JSON.parse(cart) : [];
+}
+
+function saveCart(cart) {
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function addToCart(name, price) {
+    let cart = getCart();
+    cart.push({ product: name, price: price });
+    saveCart(cart);
+    alert(name + " has been added to your cart!");
+    console.log("Cart now:", cart);
+}
+
+</script>
+
+</body>
+</html>

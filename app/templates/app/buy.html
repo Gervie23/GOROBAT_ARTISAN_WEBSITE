@@ -1,0 +1,142 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Collective | Shop</title>
+
+<style>
+/* ===== BODY ===== */
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #FAF5F0;
+    color: #4B3621;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== HEADER ===== */
+h1 {
+    text-align: center;
+    font-size: 36px;
+    margin: 40px 0 20px;
+}
+
+/* ===== PRODUCT GRID ===== */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 20px 40px;
+}
+
+/* ===== PRODUCT CARD ===== */
+.product-card {
+    background-color: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid #e0d7ce;
+}
+
+.product-card h3 {
+    font-size: 20px;
+    margin: 15px 10px 5px;
+    color: #4B3621;
+}
+
+.product-card p {
+    font-size: 14px;
+    margin: 5px 10px 10px;
+    color: #6b4f3e;
+    min-height: 40px; /* keeps cards even height */
+}
+
+/* ===== PRICE ===== */
+.price {
+    font-weight: bold;
+    font-size: 18px;
+    color: #8B5E3C;
+    margin-bottom: 10px;
+}
+
+/* ===== BUTTONS ===== */
+.buttons {
+    margin: 10px 0 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.buttons a {
+    background-color: #8B5E3C;
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: background 0.3s;
+    font-size: 14px;
+}
+
+.buttons a:hover {
+    background-color: #4B3621;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .product-card img {
+        height: 180px;
+    }
+    .product-card h3 {
+        font-size: 18px;
+    }
+    .price {
+        font-size: 16px;
+    }
+    .buttons a {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+}
+</style>
+</head>
+<body>
+
+<h1>Shop Our Products</h1>
+
+<div class="product-grid">
+    {% for product in products %}
+    <div class="product-card">
+        <img src="{% static 'images/' %}{{ product.image }}" alt="{{ product.name }}">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <div class="price">₱{{ product.price }}</div>
+        <div class="buttons">
+            <a href="{% url 'buy_now' product.id %}">Buy</a>
+            <a href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>

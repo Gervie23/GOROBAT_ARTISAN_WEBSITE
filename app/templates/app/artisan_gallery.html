@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>{{ artisan.name }} - Gallery</title>
+
+<style>
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #FAF5F0;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 30px;
+}
+
+img {
+    width: 100%;
+    border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<h1 style="text-align:center">{{ artisan.name }} - Gallery</h1>
+
+<div class="gallery">
+    {% for image in images %}
+        <img src="{{ image.url }}">
+    {% empty %}
+        <p>No images uploaded yet.</p>
+    {% endfor %}
+</div>
+
+<center>
+<a href="{% url 'artisan_detail' artisan.id %}">Back to Artisan</a>
+</center>
+
+</body>
+</html>

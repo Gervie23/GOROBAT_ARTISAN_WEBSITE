@@ -1,6 +1,175 @@
-{% extends 'app/base.html' %}
 {% block content %}
-<h1>Welcome to My About page!</h1>
+<style>
 
+body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    background-color: #FAF5F0;
+    color: #4B3621;
+    transition: margin-left 0.3s;
+}
+.hamburger {
+    font-size: 28px;
+    cursor: pointer;
+    padding: 15px 20px;
+    background-color: #8B5E3C;
+    color: white;
+    border: none;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 1001;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: background 0.3s;
+}
+.hamburger:hover {
+    background-color: #A67C52;
+}
+.sidebar {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #8B5E3C;
+    overflow-x: hidden;
+    padding-top: 60px;
+    z-index: 1000;
+    transition: 0.3s;
+}
+.sidebar a {
+    display: block;
+    padding: 15px 25px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+.sidebar a:hover {
+    background-color: #A67C52;
+}
+.sidebar .closebtn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    cursor: pointer;
+}
+.main-content {
+    padding: 40px 20px;
+    transition: margin-left 0.3s;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.section-title {
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+.section-sub {
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    color: #7C5A3A;
+}
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+.card {
+    background-color: #FFFFFF;
+    border-radius: 18px;
+    padding: 25px 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    line-height: 1.6;
+    border: 1px solid #DCC2A1;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card h2 {
+    margin-bottom: 12px;
+    color: #4B3621;
+}
+.card p {
+    font-size: 1rem;
+    color: #6B4C33;
+}
+.card a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 14px;
+    background-color: #8B5E3C;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+.card a:hover {
+    background-color: #A67C52;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+    z-index: 900;
+    transition: 0.3s;
+}
+@media (max-width: 768px) {
+    .main-content {
+        padding: 20px;
+    }
+}
+</style>
+<button class="hamburger" onclick="openSidebar()">☰</button>
+<div id="mySidebar" class="sidebar">
+    <span class="closebtn" onclick="closeSidebar()">×</span>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'artisan_list' %}">Artisans</a>
+    <a href="{% url 'about' %}">About Creative Collective</a>
+    <a href="{% url 'contact' %}">Contact</a>
+</div>
+<div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+<div class="main-content" id="mainContent">
+    <section class="wrap">
+        <h1 class="section-title">Our Talented Artisans</h1>
+        <p class="section-sub">
+            Meet the local artisans bringing unique handcrafted products to your doorstep. Explore their stories, skills, and creations.
+        </p>
+
+        <div class="cards-grid">
+            {% for artisan in artisans %}
+            <div class="card">
+                <h2>{{ artisan.name }}</h2>
+                <p>{{ artisan.bio|truncatewords:25 }}</p>
+                <a href="{% url 'artisan_detail' artisan.id %}">View Profile →</a>
+            </div>
+            {% empty %}
+            <p>No artisans available.</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
+<script>
+function openSidebar() {
+    document.getElementById("mySidebar").style.width = "220px";
+    document.getElementById("mainContent").style.marginLeft = "220px";
+    document.getElementById("overlay").style.width = "100%";
+}
+
+function closeSidebar() {
+    document.getElementById("mySidebar").style.width = "0";
+    document.getElementById("mainContent").style.marginLeft = "0";
+    document.getElementById("overlay").style.width = "0";
+}
+</script>
 {% endblock %}
-

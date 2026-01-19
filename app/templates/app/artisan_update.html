@@ -1,0 +1,10 @@
+
+{% load static %}
+{% block content %}
+    <h1>Edit Article Post</h1>
+    <form action="{% url 'artisan_update' artisan.pk %}" method="post">
+        {% csrf_token %}
+        {{form.as_p}}
+        <input type="submit" value="Update">
+    </form>
+{% endblock content %}

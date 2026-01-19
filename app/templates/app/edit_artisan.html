@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Artisan</title>
+
+<style>
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #FAF5F0;
+}
+.container {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Edit Artisan Profile</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Update</button>
+    </form>
+
+    <a href="{% url 'artisan_detail' artisan.id %}">Cancel</a>
+</div>
+
+</body>
+</html>

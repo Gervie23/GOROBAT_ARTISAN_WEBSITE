@@ -1,0 +1,11 @@
+
+{% load static %}
+{% block content %}
+
+    <div  class="artisan-entry">
+        <h2><a href="{% url 'artisan_detail' artisan.pk% }">{{artisan.title}}</a></h2>
+        <p>{{artisan.body}}</p>
+    </div>
+    <a href="{% url 'artisan_update' artisan.pk %}">+ Edit Destination</a>
+    <a href="{% url 'artisan_delete' artisan.pk %}">- Delete Destination</a>
+{% endblock content %}

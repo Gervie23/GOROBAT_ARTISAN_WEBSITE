@@ -1,0 +1,36 @@
+
+{% block content %}
+
+<h1>New Artisan</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <div>
+        <label for="id_name">Name:</label>
+        <input type="text"
+               id="id_name"
+               name="name"
+               value="{{ form.name.value|default_if_none:'' }}"
+               required>
+    </div>
+    <div>
+        <label for="id_bio">Bio:</label>
+        <textarea id="id_bio"
+                  name="bio"
+                  rows="4">{{ form.bio.value|default_if_none:'' }}</textarea>
+    </div>
+
+
+    <div>
+        <label for="id_location">Location:</label>
+        <input type="text"
+               id="id_location"
+               name="location"
+               value="{{ form.location.value|default_if_none:'' }}">
+    </div>
+
+    <input type="submit" value="Save Artisan">
+</form>
+
+{% endblock %}

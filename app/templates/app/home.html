@@ -1,8 +1,364 @@
-{% extends 'app/base.html' %}
 {% load static %}
-{% block content %}
-<h1>Hello World</h1>
-<img class="mylogo" src="{% static 'images/bhea.jpg' %}">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Collective | Shop</title>
 
-{% endblock %}
+<style>
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #FAF5F0;
+    color: #4B3621;
+    margin: 0;
+}
 
+.hamburger {
+    font-size: 26px;
+    cursor: pointer;
+    padding: 12px 18px;
+    background-color: #8B5E3C;
+    color: white;
+    border: none;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    border-radius: 8px;
+}
+
+.sidebar {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #A67C52;
+    overflow-x: hidden;
+    padding-top: 60px;
+    transition: 0.3s;
+}
+
+.sidebar a {
+    display:block;
+    padding:12px 20px;
+    color:white;
+    text-decoration:none;
+    margin:4px 10px;
+}
+
+.sidebar .closebtn {
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.main-content {
+    padding:40px 20px;
+    max-width:1400px;
+    margin:auto;
+}
+
+.product-grid {
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:20px;
+}
+
+.product-card {
+    background-color:white;
+    border-radius:16px;
+    padding:15px;
+    text-align:center;
+}
+
+.product-card img {
+    width:100%;
+    border-radius:12px;
+}
+
+.price {
+    font-weight:600;
+    color:#8B5E3C;
+    margin:10px 0;
+}
+
+.buttons a {
+    display:inline-block;
+    margin:0 5px;
+    padding:8px 15px;
+    background:#8B5E3C;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+}
+</style>
+</head>
+
+<body>
+
+<button class="hamburger" onclick="openSidebar()">☰</button>
+
+<div id="mySidebar" class="sidebar">
+    <span class="closebtn" onclick="closeSidebar()">×</span>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'artisan_list' %}">Artisans</a>
+    <a href="{% url 'about' %}">About Creative Collective</a>
+</div>
+
+<div class="main-content">
+<h1 style="text-align:center;">Shop Our Products</h1>
+
+<div class="product-grid">
+
+<div class="product-card">
+<img src="{% static 'images/burnayan_craft.jpg' %}">
+<h3>Burnayan Craft</h3>
+<div class="price">₱1299</div>
+<div class="buttons">
+<div class="buttons">
+    <a href="{% url 'buy_now' product.id %}">Buy</a>
+    <a href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
+</div>
+</div>
+</div>
+
+
+<div class="product-card">
+<img src="{% static 'images/basket_weaving_craft.jpg' %}">
+<h3>Basket Weaving Craft</h3>
+<div class="price">₱1399</div>
+<div class="buttons">
+<div class="buttons">
+    <a href="{% url 'buy_now' product.id %}">Buy</a>
+    <a href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
+</div>
+
+</div>
+</div>
+
+<div class="product-card">
+<img src="{% static 'images/blaan_craft.jpg' %}">
+<h3>Blaan Craft</h3>
+<div class="price">₱1399</div>
+<div class="buttons">
+<div class="buttons">
+    <a href="{% url 'buy_now' product.id %}">Buy</a>
+    <a href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
+</div>
+
+</div>
+</div>
+
+<div class="product-card">
+<img src="{% static 'images/bululu_craft.jpg' %}">
+<h3>Bululu Figure</h3>
+<div class="price">₱1199</div>
+<div class="buttons">
+<div class="buttons">
+    <a href="{% url 'buy_now' product.id %}">Buy</a>
+    <a href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
+</div>
+
+</div>
+</div>
+
+
+<div class="product-card">
+<img src="{% static 'images/capiz-shell_craft.jpg' %}">
+<h3>Capiz Shell</h3>
+<div class="price">₱199</div>
+<div class="buttons">
+<div class="buttons">
+    <a href="{% url 'buy_now' product.id %}">Buy</a>
+    <a href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
+</div>
+
+</div>
+</div>
+
+<div class="product-card">
+<img src="{% static 'images/dagmay_craft.jpg' %}">
+<h3>Dagmay Weaving</h3>
+<div class="price">₱1299</div>
+<div class="buttons">
+<div class="buttons">
+    <a href="{% url 'buy_now' product.id %}">Buy</a>
+    <a href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
+</div>
+
+</div>
+</div>
+
+<div class="product-card">
+<img src="{% static 'images/hagabi-banner_craft.jpg' %}">
+<h3>Hagabi Banner</h3>
+<div class="price">₱1399</div>
+<div class="buttons">
+<div class="buttons">
+    <a href="{% url 'buy_now' product.id %}">Buy</a>
+    <a href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
+</div>
+
+</div>
+</div>
+
+<div class="product-card">
+<img src="{% static 'images/Hand-carved furniture_craft.jpg' %}">
+<h3>Hand-Carved Furniture</h3>
+<div class="price">₱1499</div>
+<div class="buttons">
+<div class="buttons">
+    <a href="{% url 'buy_now' product.id %}">Buy</a>
+    <a href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
+</div>
+
+</div>
+</div>
+
+<div class="product-card">
+<img src="{% static 'images/inabel_craft.jpg' %}">
+<h3>Inabel Craft</h3>
+<div class="price">₱1500</div>
+<div class="buttons">
+<div class="buttons">
+    <a href="{% url 'buy_now' product.id %}">Buy</a>
+    <a href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
+</div>
+
+</div>
+</div>
+
+<div class="product-card">
+<img src="{% static 'images/metal_craft.jpg' %}">
+<h3>Metal Craft</h3>
+<div class="price">₱1600</div>
+<div class="buttons">
+    <div class="buttons">
+    <a href="{% url 'buy_now' product.id %}">Buy</a>
+    <a href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
+</div>
+
+</div>
+</div>
+
+<div class="product-card">
+<img src="{% static 'images/pakudos_craft.jpg' %}">
+<h3>Pakudos Craft</h3>
+<div class="price">₱1500</div>
+<div class="buttons">
+<div class="buttons">
+    <a href="{% url 'buy_now' product.id %}">Buy</a>
+    <a href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
+</div>
+
+</div>
+</div>
+
+<div class="product-card">
+<img src="{% static 'images/paper-parol_craft.jpg' %}">
+<h3>Paper Parol Craft</h3>
+<div class="price">₱699</div>
+<div class="buttons">
+<a href="#" onclick="buyNow('Paper Parol Craft',699)">Buy</a>
+<a href="#" onclick="addToCart('Paper Parol Craft',699)">Add to Cart</a>
+</div>
+</div>
+
+<div class="product-card">
+<img src="{% static 'images/piña_craft.jpg' %}">
+<h3>Piña Craft</h3>
+<div class="price">₱1800</div>
+<div class="buttons">
+<a href="#" onclick="buyNow('Piña Craft',1800)">Buy</a>
+<a href="#" onclick="addToCart('Piña Craft',1800)">Add to Cart</a>
+</div>
+</div>
+
+<div class="product-card">
+<img src="{% static 'images/sagada-pottery_craft.jpg' %}">
+<h3>Sagada Pottery Craft</h3>
+<div class="price">₱1500</div>
+<div class="buttons">
+<a href="#" onclick="buyNow('Sagada Pottery Craft',1500)">Buy</a>
+<a href="#" onclick="addToCart('Sagada Pottery Craft',1500)">Add to Cart</a>
+</div>
+</div>
+
+<div class="product-card">
+<img src="{% static 'images/tboli_craft.jpg' %}">
+<h3>Tboli Craft</h3>
+<div class="price">₱1700</div>
+<div class="buttons">
+<a href="#" onclick="buyNow('Tboli Craft',1700)">Buy</a>
+<a href="#" onclick="addToCart('Tboli Craft',1700)">Add to Cart</a>
+</div>
+</div>
+
+<div class="product-card">
+<img src="{% static 'images/taka-paete_craft.jpg' %}">
+<h3>Taka-Paete Craft</h3>
+<div class="price">₱1300</div>
+<div class="buttons">
+<a href="#" onclick="buyNow('Taka-Paete Craft',1300)">Buy</a>
+<a href="#" onclick="addToCart('Taka-Paete Craft',1300)">Add to Cart</a>
+</div>
+</div>
+
+<div class="product-card">
+<img src="{% static 'images/woodcarving_craft.jpg' %}">
+<h3>Woodcarving Craft</h3>
+<div class="price">₱1450</div>
+<div class="buttons">
+<a href="#" onclick="buyNow('Woodcarving Craft',1450)">Buy</a>
+<a href="#" onclick="addToCart('Woodcarving Craft',1450)">Add to Cart</a>
+</div>
+</div>
+
+<div class="product-card">
+<img src="{% static 'images/Yakan_Craft.jpg' %}">
+<h3>Yakan Craft</h3>
+<div class="price">₱1600</div>
+<div class="buttons">
+<a href="#" onclick="buyNow('Yakan Craft',1600)">Buy</a>
+<a href="#" onclick="addToCart('Yakan Craft',1600)">Add to Cart</a>
+</div>
+</div>
+
+</div>
+</div>
+\<script>
+
+
+function getCart() {
+    let cart = localStorage.getItem("cart");
+    return cart ? JSON.parse(cart) : [];
+}
+function saveCart(cart) {
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+function addToCart(name, price) {
+    let cart = getCart();
+
+    cart.push({
+        product: name,
+        price: price
+    });
+    saveCart(cart);
+    alert(name + " has been added to cart!");
+    console.log("Current Cart:", cart);
+}
+function buyNow(name, price) {
+    alert("You are buying: " + name + "\nPrice: ₱" + price);
+}
+function openSidebar() {
+    document.getElementById("mySidebar").style.width = "260px";
+}
+function closeSidebar() {
+    document.getElementById("mySidebar").style.width = "0";
+}
+</script>
+</body>
+</html>

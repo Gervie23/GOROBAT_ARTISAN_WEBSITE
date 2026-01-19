@@ -1,0 +1,77 @@
+
+{% block content %}
+<h1>Creative Collective – Artisans</h1>
+
+<a href="{% url 'artisan_create' %}">+ New Artisan</a>
+
+<form method="get" style="margin-top:10px;">
+    <input type="text"
+           name="q"
+           placeholder="Search Artisan..."
+           value="{{ search_query }}">
+    <button type="submit">Search</button>
+</form>
+<table border="1" cellpadding="5" style="margin-top:10px; width:100%;">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Bio</th>
+            <th>Location</th>
+            <th>User</th>
+            <th>Date Added</th>
+            <th>View</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for artisan in artisans %}
+        <tr>
+            <td>{{ artisan.name }}</td>
+            <td>{{ artisan.bio|truncatechars:50 }}</td>
+            <td>{{ artisan.location }}</td>
+            <td>
+                {% if artisan.user %}
+                    {{ artisan.user.username }}
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+            <td>{{ artisan.created_at|date:"M d, Y h:i A" }}</td>
+
+            <td>
+                <a href="{% url 'artisan_detail' artisan.pk %}">
+                    View
+                </a>
+            </td>
+            <td>
+                <a href="{% url 'artisan_update' artisan.pk %}">
+                    Edit
+                </a>
+            </td>
+            <td>
+                <a href="{% url 'artisan_delete' artisan.pk %}"
+                   onclick="return confirm('Are you sure?');">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="8" style="text-align:center;">
+                No artisan records found.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+    <tfoot>
+        <tr>
+            <td colspan="7"><strong>Total Artisans</strong></td>
+            <td>{{ total_items }}</td>
+        </tr>
+    </tfoot>
+</table>
+
+{% endblock %}
